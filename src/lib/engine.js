@@ -124,9 +124,9 @@ export function slaState(t = {}, day = 0) {
   const left = sla - d
   if (t.st === 'Closed') return { cls: 'p-grn', label: 'Closed', pct: 100, bg: '#16a34a' }
   if (left > 2) return { cls: 'p-yel', label: `SLA ${left}d left`, pct: 35, bg: '#b45309' }
-  if (left >= 0) return { cls: 'p-red', label: 'DUE — red alert', pct: 60, bg: '#dc2626' }
-  if (left >= -3) return { cls: 'p-red', label: `OVERDUE ${-left}d → escalate to Secretary`, pct: 70, bg: '#dc2626' }
-  if (left >= -7) return { cls: 'p-pur', label: `SYSTEMIC ${-left}d — repeat-delay registry`, pct: 85, bg: '#7c3aed' }
+  if (left >= 0) return { cls: 'p-red', label: 'DUE - red alert', pct: 60, bg: '#dc2626' }
+  if (left >= -3) return { cls: 'p-red', label: `OVERDUE ${-left}d - escalate to Secretary`, pct: 70, bg: '#dc2626' }
+  if (left >= -7) return { cls: 'p-pur', label: `SYSTEMIC ${-left}d - repeat-delay registry`, pct: 85, bg: '#7c3aed' }
   return { cls: 'p-pur', label: `SYSTEMIC +${-left}d`, pct: 90, bg: '#7c3aed' }
 }
 

@@ -116,7 +116,8 @@ describe('sla ladder', () => {
     expect(slaState(t, 0).label).toContain('SLA');
     expect(slaState(t, 14).label).toContain('DUE');
     expect(slaState(t, 17).label).toContain('OVERDUE');
-    expect(slaState(t, 21).label).toContain('SYSTEMIC');
+    expect(slaState(t, 21).label).toBe('SYSTEMIC 7d - repeat-delay registry');
+    expect(slaState(t, 30).label).toBe('SYSTEMIC +16d');
     expect(slaState({ ...t, st: 'Closed' }, 99).label).toBe('Closed');
   });
   it('isDue only on DUE/OVERDUE', () => {
