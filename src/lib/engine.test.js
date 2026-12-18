@@ -94,6 +94,11 @@ describe('riskScore', () => {
     expect(risky).toBeGreaterThan(plain);
     expect(risky).toBeLessThanOrEqual(100);
   });
+
+  it('tolerates missing deps and db', () => {
+    expect(Number.isFinite(riskScore({ ...base, dep: null }, null))).toBe(true);
+    expect(riskScore({ ...base, dep: 'P-1' }, {})).toBe(riskScore({ ...base, dep: [] }, {}));
+  });
 });
 
 describe('forecast', () => {
@@ -151,5 +156,17 @@ describe('portfolioStats', () => {
     expect(s.total).toBe(2);
     expect(s.critical + s.atRisk + s.onTrack).toBe(2);
     expect(s.avgHealth).toBeGreaterThan(0);
+  });
+
+  it('returns zeros for empty or bad input', () => {
+    expect(portfolioStats([])).toEqual({
+      total: 0,
+      critical: 0,
+      atRisk: 0,
+      onTrack: 0,
+      avgHealth: 0,
+      totalDelay: 0,
+    });
+    expect(portfolioStats(null).total).toBe(0);
   });
 });

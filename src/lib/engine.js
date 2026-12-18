@@ -62,7 +62,7 @@ export function anomalies(p = {}, hist) {
   return a
 }
 
-// Composite risk score 0-100 (higher = worse) — blends health, cost, blockers.
+// Composite risk score 0-100 (higher = worse) - blends health, cost, blockers.
 export function riskScore(p = {}, db = {}) {
   const h = health(p)
   const cost = Math.min(30, costOfDelay(p) * 1.5)
@@ -73,7 +73,7 @@ export function riskScore(p = {}, db = {}) {
   return Math.min(100, Math.round((100 - h) * 0.6 + cost + depRisk + blockerRisk))
 }
 
-// Portfolio aggregates for Command dashboard — counts, avg health, total burn.
+// Portfolio aggregates for Command dashboard - counts, avg health, total burn.
 export function portfolioStats(projects = []) {
   const list = Array.isArray(projects) ? projects : [];
   let critical = 0, atRisk = 0, onTrack = 0, totalDelay = 0;
@@ -135,7 +135,7 @@ export function isDue(t = {}, day = 0) {
   return t.st !== 'Closed' && (s.label.startsWith('DUE') || s.label.startsWith('OVERDUE'))
 }
 
-// Deterministic djb2-style hash chain — demo-grade, replace with SHA-256 server-side.
+// Deterministic djb2-style hash chain - demo-grade, replace with SHA-256 server-side.
 export function chainHash(prevHash, action, salt) {
   const s = String(prevHash ?? '') + String(action ?? '') + String(salt ?? '')
   let h = 0
